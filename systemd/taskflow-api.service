@@ -1,0 +1,11 @@
+[Unit]
+Description=TaskFlow Python API
+After=network.target
+[Service]
+User=www-data
+WorkingDirectory=/opt/taskflow/python-api
+EnvironmentFile=/etc/taskflow.env
+ExecStart=/opt/taskflow/python-api/.venv/bin/gunicorn --bind 127.0.0.1:8000 app:app
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target
